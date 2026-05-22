@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>To Do List</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Görev gir">
+        <button type="submit">Ekle</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {{ task }}
+            <a href="/delete/{{ loop.index0 }}">Sil</a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
